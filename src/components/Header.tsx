@@ -36,6 +36,16 @@ function Header() {
         />
       </form>
 
+      {/* 質問作成ボタン */}
+      <Link to="/questions" className="header-question-button">
+        <Icon
+          icon="material-symbols:edit-square-outline"
+          width="24"
+          height="24"
+        />
+        <span>質問作成</span>
+      </Link>
+
       {/* チャットボタン */}
       <Link to="/chat" className="header-chat-button">
         <Icon
