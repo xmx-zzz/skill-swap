@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Notifications.css";
+import "./Notice.css";
 
 // お知らせ画面のデータ型
 type Notification = {
