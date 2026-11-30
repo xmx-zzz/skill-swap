@@ -1,0 +1,487 @@
+/* mb- / qc- / qm- / qb- の4ブロック */
+/* ==== ミートボールメニュー（mb-）==== */
+
+/* 外枠（位置決めの基準になる） */
+.mb {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* 縦3点のボタン */
+.mb-trigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #ffffff;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.mb-trigger:hover {
+    border-color: #e7edf5;
+    background: #f7f9fc;
+}
+
+.mb-trigger:focus-visible {
+    outline: 2px solid #2878e5;
+    outline-offset: 2px;
+}
+
+/* 点1つ分 */
+.mb-dot {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: #91a0b4;
+}
+
+.mb-trigger:hover .mb-dot {
+    background: #718198;
+}
+
+/* 開いたときの中身 */
+.mb-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 60;
+    min-width: 148px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(38, 59, 89, 0.14);
+    list-style: none;
+}
+
+.mb-item {
+    margin: 0;
+}
+
+/* メニュー1行分 */
+.mb-action {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #243247;
+    font-size: 13px;
+    text-align: left;
+    transition: background 0.15s;
+}
+
+.mb-action:hover {
+    background: #edf5ff;
+}
+
+/* 削除は赤で出す（押す前に気づけるように） */
+.mb-action.is-danger {
+    color: #c2413b;
+}
+
+.mb-action.is-danger:hover {
+    background: #fdeceb;
+}
+
+/* ==== 質問カード（qc-）==== */
+
+/* カード本体。高さを揃えたいので flex の縦並び */
+.qc {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+    background: #ffffff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.qc:hover {
+    border-color: #dceaff;
+    box-shadow: 0 6px 18px rgba(38, 59, 89, 0.07);
+}
+
+/* タップ範囲（メニューを外に出したぶん、リンク側に余白を持たせる） */
+.qc-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 20px 56px 18px 20px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 見出し */
+.qc-title {
+    margin: 0;
+    color: #263b59;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    /* 2行までにして、カードの高さを揃える */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+    overflow: hidden;
+}
+
+
+
+.qc:hover .qc-title {
+    color: #2878e5;
+}
+
+/* 本文の抜粋 */
+.qc-excerpt {
+    margin: 0;
+    flex: 1;
+    color: #718198;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* 投稿者 */
+.qc-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* アイコン（画像を持たないので名前の1文字目を丸に入れる） */
+.qc-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #edf5ff;
+    color: #397bd0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.qc-name {
+    color: #243247;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 日時は右端に寄せる */
+.qc-time {
+    margin-left: auto;
+    color: #91a0b4;
+    font-size: 12px;
+}
+
+/* ミートボールの位置 */
+.qc-menu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+}
+
+/* ==== 作成・編集モーダル（qm-）==== */
+
+/* 暗幕。position: fixed で画面全体を覆う */
+.qm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(38, 59, 89, 0.42);
+}
+
+/* 白いパネル */
+.qm-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px 26px 22px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(38, 59, 89, 0.24);
+}
+
+.qm-title {
+    margin: 0;
+    color: #263b59;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.qm-lead {
+    margin: 6px 0 20px;
+    color: #718198;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 入力欄 */
+.qm-field {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.qm-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #243247;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.qm-input,
+.qm-textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 14px;
+    line-height: 1.7;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.qm-textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.qm-input::placeholder,
+.qm-textarea::placeholder {
+    color: #91a0b4;
+}
+
+.qm-input:focus,
+.qm-textarea:focus {
+    outline: none;
+    border-color: #2878e5;
+    box-shadow: 0 0 0 3px #edf5ff;
+}
+
+/* 文字数は右下に小さく置く */
+.qm-count {
+    display: block;
+    margin-top: 4px;
+    color: #91a0b4;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* エラー */
+.qm-error {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #f3c9c6;
+    border-radius: 10px;
+    background: #fdeceb;
+    color: #c2413b;
+    font-size: 12px;
+}
+
+/* ボタン */
+.qm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.qm-btn {
+    padding: 10px 20px;
+    border: 1px solid #2878e5;
+    border-radius: 999px;
+    background: #2878e5;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.qm-btn:hover {
+    border-color: #1768d2;
+    background: #1768d2;
+}
+
+.qm-btn-ghost {
+    border-color: #e7edf5;
+    background: #ffffff;
+    color: #718198;
+}
+
+.qm-btn-ghost:hover {
+    border-color: #dceaff;
+    background: #f7f9fc;
+    color: #243247;
+}
+
+/* ==== 一覧ページ（qb-）==== */
+
+.qb-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+}
+
+/* 見出しと追加ボタンを左右に並べる */
+.qb-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.qb-head-text {
+    min-width: 0;
+}
+
+.qb-eyebrow {
+    margin: 0 0 4px;
+    color: #4388e7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.qb-title {
+    margin: 0;
+    color: #263b59;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.qb-lead {
+    margin: 6px 0 0;
+    color: #718198;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 追加ボタン（青いピル） */
+.qb-add {
+    flex: none;
+    padding: 10px 20px;
+    border: 1px solid #2878e5;
+    border-radius: 999px;
+    background: #2878e5;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.qb-add:hover {
+    border-color: #1768d2;
+    background: #1768d2;
+}
+
+/* 並べ方：縦1列 */
+.qb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* li はカードを包むだけ。flex にして高さを揃える */
+.qc-item {
+    display: flex;
+    min-width: 0;
+}
+
+.qc-item>.qc {
+    width: 100%;
+}
+
+/* 0件のとき */
+.qb-empty {
+    margin: 0;
+    padding: 28px 20px;
+    border: 1px dashed #dceaff;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #718198;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==== スマホ ==== */
+@media (max-width: 600px) {
+    .mb-action {
+        padding: 11px 12px;
+    }
+
+    /* モーダルは下から出す形に近づける */
+    .qm-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .qm-modal {
+        max-width: none;
+        max-height: 92vh;
+        padding: 22px 18px 18px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .qm-actions {
+        flex-direction: column-reverse;
+    }
+
+    .qm-btn {
+        width: 100%;
+    }
+
+    .qb-page {
+        padding: 24px 16px 56px;
+    }
+
+    /* 見出しと追加ボタンを縦に積む */
+    .qb-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .qb-title {
+        font-size: 19px;
+    }
+
+    .qb-add {
+        width: 100%;
+        padding: 12px 20px;
+    }
+
+    .qb-list {
+        gap: 12px;
+    }
+}
