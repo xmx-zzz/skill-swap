@@ -1,0 +1,448 @@
+/* qd- / cm- の2ブロック */
+/* ==== 閲覧ページ（qd-）==== */
+
+.qd-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 24px 72px;
+}
+
+/* 戻るボタン */
+.qd-back {
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    border: 1px solid #e7edf5;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #718198;
+    font-size: 12px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.qd-back:hover {
+    border-color: #dceaff;
+    background: #f7f9fc;
+    color: #243247;
+}
+
+/* 質問本体 */
+.qd-question {
+    position: relative;
+    z-index: 1;
+    padding: 24px;
+    border: 1px solid #e7edf5;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+/* タイトルとメニューを左右に並べる */
+.qd-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.qd-title {
+    flex: 1;
+    margin: 0;
+    color: #263b59;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* メニューは縮めない */
+.qd-menu {
+    flex: none;
+}
+
+/* 投稿者 */
+.qd-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f4f9;
+}
+
+.qd-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #edf5ff;
+    color: #397bd0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.qd-name {
+    color: #243247;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.qd-time,
+.qd-edited {
+    color: #91a0b4;
+    font-size: 12px;
+}
+
+/* 本文 */
+.qd-body {
+    margin: 16px 0 0;
+    color: #243247;
+    font-size: 14px;
+    line-height: 1.9;
+    /* 入力どおりの改行を残す */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==== コメント欄 ==== */
+
+.qd-comments {
+    margin-top: 30px;
+}
+
+.qd-comments-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    color: #263b59;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* 件数は丸いバッジで添える */
+.qd-comments-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #edf5ff;
+    color: #397bd0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* 新規コメントの入力欄 */
+.qd-form {
+    padding: 14px;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.qd-textarea {
+    display: block;
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 12px;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 13px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.qd-textarea::placeholder {
+    color: #91a0b4;
+}
+
+.qd-textarea:focus {
+    outline: none;
+    border-color: #2878e5;
+    box-shadow: 0 0 0 3px #edf5ff;
+}
+
+/* 文字数とボタンを左右に分ける */
+.qd-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.qd-form-count {
+    color: #91a0b4;
+    font-size: 11px;
+}
+
+/* ボタン */
+.qd-btn {
+    padding: 9px 18px;
+    border: 1px solid #2878e5;
+    border-radius: 999px;
+    background: #2878e5;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.qd-btn:hover {
+    border-color: #1768d2;
+    background: #1768d2;
+}
+
+/* エラー */
+.qd-error {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #f3c9c6;
+    border-radius: 10px;
+    background: #fdeceb;
+    color: #c2413b;
+    font-size: 12px;
+}
+
+/* コメント一覧 */
+.qd-comments-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.qd-comments-empty {
+    margin: 10px 0 0;
+    padding: 20px;
+    border: 1px dashed #dceaff;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #718198;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 見つからないとき */
+.qd-empty {
+    margin: 0 0 16px;
+    padding: 28px 20px;
+    border: 1px dashed #dceaff;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #718198;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==== コメント1件（cm-）==== */
+
+/* 1件分の外枠（アイコンと本文を横に並べる） */
+.cm-item {
+    display: flex;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid #f0f4f9;
+}
+
+/* 返信は左に線を入れて区別する */
+.cm-item.is-reply {
+    margin-left: 2px;
+    padding: 10px 0 0 12px;
+    border-top: 0;
+    border-left: 2px solid #e7edf5;
+}
+
+.cm-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #edf5ff;
+    color: #397bd0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cm-item.is-reply .cm-avatar {
+    width: 24px;
+    height: 24px;
+    background: #f2f5f9;
+    color: #718198;
+    font-size: 11px;
+}
+
+/* 本文側のまとめ */
+.cm-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 名前・日時・メニュー */
+.cm-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+}
+
+.cm-name {
+    color: #243247;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 質問を立てた人のコメントに付ける印 */
+.cm-badge {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eaf8f2;
+    color: #328b70;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cm-time,
+.cm-edited {
+    color: #91a0b4;
+    font-size: 11px;
+}
+
+/* メニューは右端に寄せる */
+.cm-menu {
+    margin-left: auto;
+}
+
+.cm-menu .mb-trigger {
+    width: 26px;
+    height: 26px;
+}
+
+/* 本文 */
+.cm-text {
+    margin: 2px 0 0;
+    color: #243247;
+    font-size: 13px;
+    line-height: 1.8;
+    /* 長いURLなどでもはみ出さないようにする */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cm-item.is-reply .cm-text {
+    font-size: 12px;
+}
+
+/* 返信ボタン */
+.cm-reply-btn {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #718198;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cm-reply-btn:hover {
+    color: #2878e5;
+}
+
+/* 編集・返信の入力欄 */
+.cm-form {
+    margin-top: 8px;
+}
+
+.cm-textarea {
+    display: block;
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px solid #e7edf5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 13px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.cm-textarea:focus {
+    outline: none;
+    border-color: #2878e5;
+    box-shadow: 0 0 0 3px #edf5ff;
+}
+
+.cm-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.cm-btn {
+    padding: 6px 14px;
+    border: 1px solid #2878e5;
+    border-radius: 999px;
+    background: #2878e5;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cm-btn:hover {
+    border-color: #1768d2;
+    background: #1768d2;
+}
+
+.cm-btn-ghost {
+    border-color: #e7edf5;
+    background: #ffffff;
+    color: #718198;
+}
+
+.cm-btn-ghost:hover {
+    border-color: #dceaff;
+    background: #f7f9fc;
+    color: #243247;
+}
+
+/* エラー */
+.cm-error {
+    margin: 8px 0 0;
+    color: #c2413b;
+    font-size: 12px;
+}
+
+/* 返信一覧 */
+.cm-replies {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ==== スマホ ==== */
+@media (max-width: 600px) {
+    .qd-page {
+        padding: 20px 16px 56px;
+    }
+
+    .qd-question {
+        padding: 18px 16px;
+    }
+
+    .qd-title {
+        font-size: 18px;
+    }
+
+    .qd-body {
+        font-size: 13px;
+    }
+}
