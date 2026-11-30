@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 157px;
+  gap: 50px;
 
   background-color: #F5F9FD;
 }
@@ -112,6 +112,36 @@
 }
 
 /* ========================================
+   質問作成ボタン
+======================================== */
+
+.header-question-button {
+  flex-shrink: 0;
+
+  width: 153px;
+  height: 41px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background-color: #FFFFFF;
+  border: 1px solid #4885ED;
+  border-radius: 14px;
+
+  color: #4885ED;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.header-question-button:hover {
+  background-color: #F0F5FF;
+}
+
+/* ========================================
    スマホ対応
 ======================================== */
 
@@ -132,6 +162,15 @@
   }
 
   .header-chat-button span:not(.header-chat-badge) {
+    display: none;
+  }
+
+  .header-question-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header-question-button span {
     display: none;
   }
 }
