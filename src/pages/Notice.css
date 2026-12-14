@@ -1,150 +1,253 @@
-/* お知らせ画面全体のレイアウト */
-.notifications-page {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: sans-serif;
-    color: #333;
+/* お知らせ画面全体（スクロールは MainLayout の main が担当する） */
+.notice-page {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  margin: 40px auto 0;
+  padding: 0 28px 80px;
+  box-sizing: border-box;
+  overflow: visible;
+  color: #5f6063;
+  font-family: sans-serif;
+}
+
+/* ヘッダー */
+.notice-header {
+  margin-bottom: 38px;
+}
+
+.notice-header h1 {
+  margin: 0 0 10px;
+  padding-left: 14px;
+  border-left: 14px solid #4b82ed;
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.notice-header p {
+  margin: 0;
+  font-size: 16px;
+  color: #666;
+}
+
+/* タブ */
+.notice-tabs {
+  display: flex;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #777;
+}
+
+.notice-tabs button {
+  position: relative;
+  width: 96px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background-color: #cbd3df;
+  color: #555;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.notice-tabs button.active {
+  background-color: #4b82ed;
+  color: #fff;
+}
+
+.unread-count {
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+/* お知らせ一覧 */
+.notice-list {
+  padding-top: 78px;
+  height: auto;
+  overflow: visible;
+}
+
+/* グループ（今日・昨日など）
+   display: flow-root でグループ内に margin を閉じ込め、
+   height / overflow をリセットして下端が切れないようにする */
+.notice-group {
+  display: flow-root;
+  height: auto;
+  max-height: none;
+  margin-bottom: 64px;
+  overflow: visible;
+}
+
+.notice-group:last-child {
+  margin-bottom: 0;
+}
+
+.notice-group h2 {
+  margin: 0 0 24px 4px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #606166;
+}
+
+/* ul / li のリセット */
+.notice-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.notice-items > li {
+  height: auto;
+  margin: 0 0 14px;
+  padding: 0;
+  overflow: visible;
+}
+
+.notice-items > li:last-child {
+  margin-bottom: 4px;
+}
+
+/* お知らせカード */
+.notice-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  margin: 0;
+  padding: 10px 20px 10px 36px;
+  /* 枠線 */
+  border: 2px solid #d0d0d0;
+  border-radius: 15px;
+  background-color: #fff;
+  color: #606166;
+  text-align: left;
+  box-sizing: border-box;
+  overflow: visible;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.notice-item:hover {
+  background-color: #f0f4fa;
+}
+
+/* 未読 */
+.notice-item.unread {
+  background-color: #e6effe;
+}
+
+.notice-item.unread:hover {
+  background-color: #dce8fa;
+}
+
+/* アイコン */
+.notice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  margin-right: 24px;
+  color: #626262;
+}
+
+/* お知らせの文章 */
+.notice-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.notice-title {
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.notice-message {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 時間・未読マーク */
+.notice-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.notice-time {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4b82ed;
+}
+
+/* お知らせがない場合 */
+.notice-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: #888;
+  font-size: 15px;
+}
+
+/* スマートフォン・画面幅が狭い場合 */
+@media (max-width: 600px) {
+  .notice-page {
+    margin: 24px auto 0;
+    padding: 0 16px 60px;
   }
-  
-  /* ヘッダー部分 */
-  .notifications-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+
+  .notice-header h1 {
+    font-size: 26px;
   }
-  
-  .notifications-header h1 {
-    font-size: 24px;
-    margin: 0 0 4px 0;
+
+  .notice-list {
+    padding-top: 48px;
   }
-  
-  .notifications-header p {
-    color: #666;
-    font-size: 14px;
-    margin: 0;
+
+  .notice-group {
+    margin-bottom: 42px;
   }
-  
-  .notifications-header button {
-    background-color: #f0f0f0;
-    border: 1px solid #ccc;
-    padding: 8px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.2s;
+
+  .notice-group h2 {
+    font-size: 22px;
   }
-  
-  .notifications-header button:hover {
-    background-color: #e0e0e0;
+
+  .notice-item {
+    min-height: 68px;
+    padding: 10px 12px;
   }
-  
-  /* コンテンツ部分（左右2カラム） */
-  .notifications-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    background-color: #fff;
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  .notice-icon {
+    width: 36px;
+    margin-right: 12px;
   }
-  
-  /* 左側：お知らせ一覧リスト */
-  .notifications-list {
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid #e0e0e0;
-    max-height: 600px;
-    overflow-y: auto;
-  }
-  
-  .notification-item {
-    text-align: left;
-    background: none;
-    border: none;
-    border-bottom: 1px solid #eee;
-    padding: 16px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    width: 100%;
-  }
-  
-  .notification-item:hover {
-    background-color: #f9f9f9;
-  }
-  
-  /* 選択されているお知らせのハイライト */
-  .notification-item.selected {
-    background-color: #eef6ff;
-    border-left: 4px solid #0066cc;
-  }
-  
-  .notification-item-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-  
-  .notification-category {
-    font-size: 12px;
-    color: #666;
-    background-color: #f0f0f0;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-  
-  .unread-label {
-    font-size: 11px;
-    color: #fff;
-    background-color: #ff3b30;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-weight: bold;
-  }
-  
-  .notification-item h3 {
-    font-size: 15px;
-    margin: 0 0 6px 0;
-    color: #111;
-  }
-  
-  .notification-item p {
-    font-size: 12px;
-    color: #888;
-    margin: 0;
-  }
-  
-  /* 右側：お知らせ詳細エリア */
-  .notification-detail {
-    padding: 24px;
-    background-color: #fff;
-    max-height: 600px;
-    overflow-y: auto;
-  }
-  
-  .notification-detail h2 {
-    font-size: 20px;
-    margin: 8px 0 12px 0;
-  }
-  
-  .notification-detail > p {
+
+  .notice-title {
     font-size: 13px;
-    color: #888;
-    margin-bottom: 20px;
   }
-  
-  .notification-message {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #444;
+
+  .notice-message {
+    font-size: 11px;
   }
-  
-  .detail-placeholder {
-    color: #888;
-    text-align: center;
-    margin-top: 200px;
+
+  .notice-time {
+    font-size: 11px;
   }
+}
